@@ -16,7 +16,7 @@ Beyond the traffic, everyday life goes on: a street food vendor, a sleeping cat,
 
 ## Credits
 
-- Concept, art direction, visual design, asset refinement, game design and testing — **Anya Timofeeva**, visual brand designer · [Telegram](https://t.me/annatimopheeva)
+- Concept, art direction, visual design, asset refinement, game design and testing — **Anya Timofeeva**, graphic & communication designer · [Telegram](https://t.me/annatimopheeva)
 - AI-assisted illustration and coding — developed with ChatGPT under my direction
 
 Plain HTML, CSS and JavaScript with Canvas. No frameworks.
