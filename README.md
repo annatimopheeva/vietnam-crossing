@@ -22,3 +22,18 @@ Beyond the traffic, everyday life goes on: a street food vendor, a sleeping cat,
 Plain HTML, CSS and JavaScript with Canvas. No frameworks.
 
 **Status:** Playtest build · v107
+
+
+## Project structure
+
+- `index.html` — page markup and ordered script entry points.
+- `css/style.css` — interface styles.
+- `js/assets.js` — image paths and loading.
+- `js/state.js` — canvas setup and shared game state.
+- `js/sprites.js` — sprite drawing helpers.
+- `js/gameplay.js` — controls, traffic, scoring and collisions.
+- `js/renderer.js` — scenery, effects and rendering.
+- `js/main.js` — game loop and diagnostics.
+- `assets/` — original image files organized by role.
+
+The JavaScript files are classic scripts loaded in dependency order; no build step or framework is required. Serve the repository root with a static HTTP server (for example, `python3 -m http.server 8000`) or use GitHub Pages.
