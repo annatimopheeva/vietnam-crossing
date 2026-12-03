@@ -1,30 +1,24 @@
 # Vietnam Crossing
 
-**A little game about crossing the street in Vietnam.**
+**[Play Vietnam Crossing](https://annatimopheeva.github.io/vietnam-crossing/)**
 
-An interactive 2D browser game inspired by everyday life on the Vietnamese coast. A personal portfolio project at the intersection of visual design, environmental storytelling and creative coding.
+![Vietnam Crossing gameplay](preview.png)
 
-## The experience
+Crossing the street in Vietnam is a skill in its own right. Now it's a browser game.
 
-Cross five increasingly busy streets, dodge motorbikes, cars and buses, and collect Vietnamese coffee, coconuts and bánh mì along the way.
+Navigate five increasingly busy streets, dodge scooters, cars and buses, and collect Vietnamese coffee, coconuts and bánh mì along the way.
 
-- A hand-painted, anime-inspired coastal environment
-- Animated characters, fishing boats, birds and a kite
-- Five streets with progressively denser and faster traffic
-- A safe space at the centre of the road for tactical crossing
+Beyond the traffic, everyday life goes on: a street food vendor, a sleeping cat, fishermen on the water and a child flying a kite.
 
-## Controls
+**Inside:** 5 streets · progressive difficulty · animated coastal scenery · collectible street food · a safe zone at the centre of the road.
 
-Use **WASD** or the **arrow keys** to move. Play on desktop for the intended experience.
+**Controls:** WASD or arrow keys. Best experienced on desktop.
 
-## Behind the project
+## Credits
 
-Created as an interactive portfolio piece by Anna Timopheeva, graphic and web designer. Developed through iterative visual design and AI-assisted creative coding.
+- Concept, art direction, visual design, asset refinement, game design and testing — **Anya Timofeeva**, visual brand designer · [Telegram](https://t.me/annatimopheeva)
+- AI-assisted illustration and coding — developed with ChatGPT under my direction
 
-**Tools:** HTML · CSS · JavaScript · Canvas API
+Plain HTML, CSS and JavaScript with Canvas. No frameworks.
 
-## Status
-
-Playtest build · v107
-
-Feedback on difficulty, controls and collision behaviour is welcome.
+**Status:** Playtest build · v107
