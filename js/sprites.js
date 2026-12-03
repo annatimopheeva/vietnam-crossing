@@ -1,0 +1,5 @@
+function draw(k,x,y,h,flip=false){let im=imgs[k];if(!im?.complete||!im.naturalWidth)return 0;let w=h*im.naturalWidth/im.naturalHeight;g.save();g.translate(x,y);if(flip)g.scale(-1,1);let anchor=/^side[0-7]$/.test(k)?sideAnchors[Number(k.slice(4))]:.5;g.drawImage(im,-w*anchor,-h,w,h);g.restore();return w}
+
+const heroAnchors={"left": [0.5064935064935064, 0.5909090909090909, 0.532608695652174, 0.4805194805194805], "right": [0.4805194805194805, 0.4066666666666667, 0.5319148936170213, 0.5407407407407407]};function drawHero(k,x,y,h,walk){const side=k==='left'||k==='right';const seq=side?[1,2,3,2]:[1,2,3,0];let frame=walk?seq[Math.floor(walkClock*(side?10:9))%4]:0;const mirror=k==='right'&&walk;let spriteDir=mirror?'left':k;let im=imgs[spriteDir+'_walk'+frame];if(!im?.complete||!im.naturalWidth)return;let w=h*im.naturalWidth/im.naturalHeight;let anchor=side?heroAnchors[spriteDir][frame]:.5;g.save();g.translate(x,y);if(mirror)g.scale(-1,1);g.drawImage(im,-w*anchor,-h,w,h);g.restore()}
+
+const shadowLayer=document.createElement("canvas");shadowLayer.width=W*2;shadowLayer.height=H*2;const sg=shadowLayer.getContext("2d");sg.scale(2,2);let walkClock=0;
