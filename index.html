@@ -85,9 +85,9 @@ body.game-started:not(.game-over):not(.is-paused) #playHint{display:none!importa
  body.game-started:not(.game-over) #pauseGame{display:block}
  body.game-started:not(.game-over) main header{right:47px;max-width:calc(100% - 55px)}
  #playHint{font-size:14px;min-height:42px}
- body:not(.game-started) main #playHint{bottom:auto!important;top:32%!important;transform:translate(-50%,-50%)}
  body.game-over main #playHint{min-height:36px}
 }
+@media(pointer:coarse),(hover:none){body:not(.game-started) main #playHint{bottom:auto!important;top:32%!important;transform:translate(-50%,-50%)}}
 @media(max-width:365px){body.game-started:not(.game-over) main header strong{display:none}}
 body.is-paused canvas{filter:blur(2px)}
 body.is-paused main #playHint{display:block!important;opacity:1;pointer-events:auto;top:50%!important;left:50%!important;bottom:auto!important;transform:translate(-50%,-50%)}
@@ -237,9 +237,11 @@ function placePlay(e){
  if(e.pointerType==='touch')return;
  lastPointer={pointerType:e.pointerType,clientX:e.clientX,clientY:e.clientY};
  if(!canStart())return;
- const r=stage.getBoundingClientRect(),pad=8,hw=(playHint.offsetWidth||76)/2,hh=(playHint.offsetHeight||34)/2;
- const x=Math.max(hw+pad,Math.min(r.width-hw-pad,e.clientX-r.left+18));
- const y=Math.max(hh+pad,Math.min(r.height-hh-pad,e.clientY-r.top+16));
+ const r=stage.getBoundingClientRect(),w=stage.clientWidth,h=stage.clientHeight,pad=8,hw=(playHint.offsetWidth||76)/2,hh=(playHint.offsetHeight||34)/2;
+ const sx=r.width/w,sy=r.height/h;
+ if(!sx||!sy)return;
+ const x=Math.max(hw+pad,Math.min(w-hw-pad,(e.clientX-r.left+18)/sx));
+ const y=Math.max(hh+pad,Math.min(h-hh-pad,(e.clientY-r.top+16)/sy));
  playHint.style.left=x+'px';playHint.style.top=y+'px';
  stage.classList.add('pointer-inside');
 }
