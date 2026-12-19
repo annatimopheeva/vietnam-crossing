@@ -2,9 +2,9 @@
 /* Vietnam Crossing: translucent blue pixel HUD, gameplay canvas and restart affordance. */
 :root{--ui-ink:#20394c;--ui-fill:rgba(220,237,247,.74);--ui-border:#20394c;--ui-highlight:rgba(255,255,255,.62)}
 *{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#5d8ab1}
-body{font:14px system-ui;color:var(--ui-ink)}
-main{position:relative;width:100%;height:100%;overflow:hidden;isolation:isolate;background:#5d8ab1}
+html,body{width:100%;min-height:100%;margin:0;background:#fff}
+body{font:14px system-ui;color:var(--ui-ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+main{position:relative;width:1536px;height:513px;flex:none;overflow:hidden;isolation:isolate;background:#5d8ab1}
 canvas{width:100%;height:100%;display:block;touch-action:pan-y pinch-zoom;outline:none}
 body.game-started:not(.game-over):not(.is-paused) canvas{touch-action:none}
 main header{position:absolute;top:clamp(12px,4vw,36px);right:clamp(12px,10vw,160px);left:auto;max-width:calc(100% - 24px);z-index:2;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;font:700 8.4px/1.2 ui-monospace,Menlo,Consolas,monospace;pointer-events:none}
@@ -18,7 +18,7 @@ main header strong,#stats{display:flex;align-items:center;justify-content:center
 #stats .stat-item+.stat-item{border-left:1px solid var(--ui-border)}
 .pixel-text{display:block;height:1em;max-width:100%;flex:none;overflow:visible}
 #modal{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:rgba(35,68,93,.19);-webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px);color:var(--ui-ink);cursor:pointer}
-#modal section{align-self:start;transform:translateY(clamp(0px,100dvh - 100% - var(--play-space, 12px),clamp(40px,10vh,48px)));width:min(380px,90%);max-width:90%;text-align:center;pointer-events:none}
+#modal section{align-self:start;transform:translateY(clamp(0px,513px - 100% - var(--play-space, 12px),48px));width:min(380px,90%);max-width:90%;text-align:center;pointer-events:none}
 #modal h2,#modal .game-panel{background:var(--ui-fill);border:2px solid var(--ui-border);color:var(--ui-ink);box-shadow:inset 0 0 0 2px var(--ui-highlight),0 3px 0 rgba(32,57,76,.17)}
 #modal h2{display:flex;justify-content:center;font:900 clamp(20px,5.8vw,25px)/1.2 ui-monospace,Menlo,Consolas,monospace;padding:12px 12px;margin:0 0 7px}
 #modal .game-panel{display:grid;gap:11px;padding:13px 15px;font:700 13px/1.5 ui-monospace,Menlo,Consolas,monospace}
@@ -93,9 +93,9 @@ body.is-paused canvas{filter:blur(2px)}
 body.is-paused main #playHint{display:block!important;opacity:1;pointer-events:auto;top:50%!important;left:50%!important;bottom:auto!important;transform:translate(-50%,-50%)}
 
 body.game-over main header{display:none}
-#modal .results{display:grid;grid-template-columns:1fr 1.5fr 1fr;margin-bottom:clamp(16px,7vh,34px);color:white;font-size:clamp(10px,2.5vh,13px);filter:drop-shadow(0 1px 0 #192f46)}
-.results div,.results b{display:flex;flex-direction:column;align-items:center;min-width:0;gap:clamp(15px,1.4vh + 10px,18px)}
-.results b{font-size:clamp(16px,4.2vh,20px);width:100%}
+#modal .results{display:grid;grid-template-columns:1fr 1.5fr 1fr;margin-bottom:34px;color:white;font-size:12.8px;filter:drop-shadow(0 1px 0 #192f46)}
+.results div,.results b{display:flex;flex-direction:column;align-items:center;min-width:0;gap:17.2px}
+.results b{font-size:20px;width:100%}
 .results svg{stroke:#192f46;stroke-width:.8;paint-order:stroke;shape-rendering:geometricPrecision}
 .results b svg{stroke-width:.55}
 #modal .end-rank strong{font-size:15px;margin-bottom:7px}
@@ -124,8 +124,8 @@ async function loadPack(name,keys){
  }catch{await Promise.all(keys.map(k=>imageReady(k,sources[k])))}
 }
 Promise.all([bgReady,loadPack('play-sprites-v2.bin',playKeys)]).then(()=>{assetsReady=true;if(pendingStart)start()});
-loadPack('scene-sprites-v2.bin',sceneKeys);const c=document.querySelector('canvas'),g=c.getContext('2d'),W=1536,H=513,keys=new Set();let target=null,viewWidth=W,viewLeft=0;function resize(){const r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);c.width=Math.round(r.width*d);c.height=Math.round(r.height*d);viewWidth=Math.min(W,r.width*H/r.height);viewLeft=(W-viewWidth)/2;
-g.setTransform(c.width/viewWidth,0,0,c.height/H,-viewLeft*c.width/viewWidth,0);g.imageSmoothingEnabled=true;g.imageSmoothingQuality="medium"}new ResizeObserver(resize).observe(c);resize();let level=1,lives=3,score=0,active=false,t=0,last=0,inv=0,bonus=[],traffic=[],p={x:768,y:508,dir:'up',walk:false};const names=Object.keys(sources).filter(k=>k.startsWith('b')&&/^b\d/.test(k)).concat('cart');const cars=['car_0','car_1','car_2','car_3'],buses=['bus_0','bus_1'];const busTextPatches={bus_0:[[382,103,96,21],[598,28,26,21]],bus_1:[[432,103,70,20],[592,30,28,22]]};
+loadPack('scene-sprites-v2.bin',sceneKeys);const c=document.querySelector('canvas'),g=c.getContext('2d'),W=1536,H=513,keys=new Set();let target=null,viewWidth=W,viewLeft=0;function resize(){c.parentElement.style.zoom=String(Math.min(1,document.documentElement.clientWidth/W));const r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);c.width=Math.round(r.width*d);c.height=Math.round(r.height*d);viewWidth=W;viewLeft=0;
+g.setTransform(c.width/viewWidth,0,0,c.height/H,-viewLeft*c.width/viewWidth,0);g.imageSmoothingEnabled=true;g.imageSmoothingQuality="medium"}new ResizeObserver(resize).observe(c);window.addEventListener('resize',resize);resize();let level=1,lives=3,score=0,active=false,t=0,last=0,inv=0,bonus=[],traffic=[],p={x:768,y:508,dir:'up',walk:false};const names=Object.keys(sources).filter(k=>k.startsWith('b')&&/^b\d/.test(k)).concat('cart');const cars=['car_0','car_1','car_2','car_3'],buses=['bus_0','bus_1'];const busTextPatches={bus_0:[[382,103,96,21],[598,28,26,21]],bus_1:[[432,103,70,20],[592,30,28,22]]};
 function draw(k,x,y,h,flip=false){
  let im=imgs[k];if(!im?.complete||!im.naturalWidth)return 0;
  let w=h*im.naturalWidth/im.naturalHeight;
