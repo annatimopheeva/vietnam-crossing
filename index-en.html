@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vietnam Crossing</title><style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vietnam Crossing</title><link rel="icon" href="favicon.png" sizes="32x32"><link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any"><style>
 /* Vietnam Crossing: translucent blue pixel HUD, gameplay canvas and restart affordance. */
 :root{--ui-ink:#20394c;--ui-fill:rgba(220,237,247,.74);--ui-border:#20394c;--ui-highlight:rgba(255,255,255,.62)}
 *{box-sizing:border-box}
@@ -18,7 +18,7 @@ main header strong,#stats{display:flex;align-items:center;justify-content:center
 #stats .stat-item+.stat-item{border-left:1px solid var(--ui-border)}
 .pixel-text{display:block;height:1em;max-width:100%;flex:none;overflow:visible}
 #modal{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:rgba(35,68,93,.19);-webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px);color:var(--ui-ink);cursor:pointer}
-#modal section{align-self:start;transform:translateY(clamp(0px,513px - 100% - var(--play-space, 12px),48px));width:min(380px,90%);max-width:90%;text-align:center;pointer-events:none}
+#modal section{align-self:center;transform:none;width:min(380px,90%);max-width:90%;text-align:center;pointer-events:none}
 #modal h2,#modal .game-panel{background:var(--ui-fill);border:2px solid var(--ui-border);color:var(--ui-ink);box-shadow:inset 0 0 0 2px var(--ui-highlight),0 3px 0 rgba(32,57,76,.17)}
 #modal h2{display:flex;justify-content:center;font:900 clamp(20px,5.8vw,25px)/1.2 ui-monospace,Menlo,Consolas,monospace;padding:12px 12px;margin:0 0 7px}
 #modal .game-panel{display:grid;gap:11px;padding:13px 15px;font:700 13px/1.5 ui-monospace,Menlo,Consolas,monospace}
