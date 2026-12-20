@@ -2,7 +2,7 @@
 
 **[Play Vietnam Crossing](https://annatimopheeva.github.io/vietnam-crossing/)**
 
-![Vietnam Crossing gameplay](preview.png)
+![Vietnam Crossing gameplay](preview.webp)
 
 Crossing the street in Vietnam is a skill in its own right. Now it's a browser game.
 
